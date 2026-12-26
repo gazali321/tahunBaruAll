@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hitung Mundur 2027 — Edisi Waktu</title>
+  <meta name="description" content="Halaman hitung mundur menuju tahun 2027 dengan desain editorial presisi, pilihan zona waktu Indonesia dan dunia, progres tahun 2026, simulasi malam tahun baru, serta kapsul resolusi." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F3EFE6' stroke='%23171614' stroke-width='2'/%3E%3Cline x1='16' y1='16' x2='16' y2='7' stroke='%23CC4122' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23171614'/%3E%3C/svg%3E" />
+  <style>
+    /* ==========================================================================
+       SISTEM DESAIN EDITORIAL — "EDISI WAKTU 2027"
+       Tanpa ungu neon, tanpa grid generik, tanpa badge klise.
+       Dua suasana kurasi: Kertas (Alabaster) & Obsidian (Arang Hangat).
+       ========================================================================== */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      /* Default: Tema Kertas (Alabaster Hangat) */
+      --bg: #F3EFE6;
+      --bg-elev: #EAE4D7;
+      --bg-digit: #ECE7DC;
+      --ink: #171614;
+      --ink-soft: #434039;
+      --ink-muted: #6C665B;
+      --rule: rgba(23, 22, 20, 0.14);
+      --rule-strong: rgba(23, 22, 20, 0.34);
+      --accent: #CC4122;
+      --accent-soft: rgba(204, 65, 34, 0.11);
+      --brass: #8E6A2A;
+      --seam: rgba(23, 22, 20, 0.11);
+      --shadow-digit: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 2px rgba(23, 22, 20, 0.04);
+      --grain-opacity: 0.032;
+      --modal-backdrop: rgba(23, 22, 20, 0.56);
+
+      --font-sans: "Helvetica Neue", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+      --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1220px;
+
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-mech), color 0.35s var(--ease-mech);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body[data-theme="obsidian"] {
+      --bg: #11100E;
+      --bg-elev: #1A1815;
+      --bg-digit: #171613;
+      --ink: #EFEBE1;
+      --ink-soft: #C9C3B5;
+      --ink-muted: #938C7F;
+      --rule: rgba(239, 235, 225, 0.13);
+      --rule-strong: rgba(239, 235, 225, 0.30);
+      --accent: #E85535;
+      --accent-soft: rgba(232, 85, 53, 0.15);
+      --brass: #C8A158;
+      --seam: rgba(0, 0, 0, 0.48);
+      --shadow-digit: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 20px rgba(0, 0, 0, 0.28);
+      --grain-opacity: 0.048;
+      --modal-backdrop: rgba(8, 7, 6, 0.78);
+    }
+
+    /* Tekstur kertas / aluminium anodized halus (SVG noise inline, tanpa aset eksternal) */
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* Kanvas kembang api — di belakang konten agar semua tombol tetap responsif */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.is-celebrating #fireworks-canvas {
+      opacity: 1;
+    }
+
+    body.is-celebrating {
+      cursor: crosshair;
+    }
+
+    body.is-celebrating button,
+    body.is-celebrating input,
+    body.is-celebrating a,
+    body.is-celebrating .modal-panel {
+      cursor: pointer;
+    }
+
+    body.is-celebrating input {
+      cursor: text;
+    }
+
+    /* Kerangka halaman */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.15rem, 3.5vw, 2.75rem);
+      transition: opacity 0.35s ease;
+    }
+
+    /* Aksesibilitas fokus keyboard */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       HEADER / MASTHEAD
+       ========================================================================== */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--rule-strong);
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .dial-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    .dial-hand {
+      transform-origin: 16px 16px;
+      transition: transform 0.5s var(--ease-mech);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .brand-title .arrow {
+      color: var(--accent);
+      font-family: var(--font-sans);
+      margin: 0 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      height: 34px;
+      padding: 0 0.7rem;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--ink);
+      background-color: var(--bg-elev);
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+      background-color: var(--bg-elev);
+    }
+
+    .ctrl-btn.is-accent[aria-pressed="true"],
+    .ctrl-btn.is-accent:hover {
+      color: var(--accent);
+    }
+
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 18px;
+      background-color: var(--rule);
+      margin: 0 0.15rem;
+    }
+
+    /* ==========================================================================
+       HERO COUNTDOWN STAGE
+       ========================================================================== */
+    .hero {
+      padding: clamp(2.25rem, 6vw, 4.75rem) 0 clamp(1.75rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.65rem 1.5rem;
+      margin-bottom: clamp(1.4rem, 3.2vw, 2.5rem);
+    }
+
+    .hero-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .hero-heading em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .live-clock-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.12rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-clock-meta strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Grid Utama Jam Mekanik / Split-Flap */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      position: relative;
+    }
+
+    .time-unit {
+      padding: clamp(1.2rem, 3vw, 2.2rem) clamp(0.6rem, 1.8vw, 1.5rem);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      transition: background-color 0.3s ease;
+    }
+
+    .time-unit + .time-unit {
+      border-left: 1px solid var(--rule);
+    }
+
+    .time-unit:hover {
+      background-color: color-mix(in srgb, var(--bg-elev) 45%, transparent);
+    }
+
+    .unit-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(0.7rem, 1.8vw, 1.25rem);
+    }
+
+    .unit-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .unit-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--rule-strong);
+    }
+
+    .time-unit.is-seconds .unit-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Drum Digit Taktil */
+    .digit-row {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(0.2rem, 0.5vw, 0.42rem);
+      width: 100%;
+    }
+
+    .digit-slot {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: clamp(4.6rem, 12vw, 9.2rem);
+      background-color: var(--bg-digit);
+      box-shadow: var(--shadow-digit);
+      border-radius: 4px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rule);
+      transition: background-color 0.4s var(--ease-mech), border-color 0.3s ease;
+    }
+
+    /* Garis sambungan mekanik horizontal khas Solari / Braun */
+    .digit-slot::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background-color: var(--seam);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Sedikit gradasi pencahayaan fisik atas-bawah */
+    .digit-slot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0) 49%,
+        rgba(0, 0, 0, 0.045) 51%,
+        rgba(0, 0, 0, 0.015) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .digit-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: clamp(2.85rem, 8.2vw, 6.75rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      user-select: none;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    .time-unit.is-seconds .digit-value {
+      color: var(--accent);
+    }
+
+    /* Animasi flip/roll mekanik */
+    .digit-value.is-entering {
+      animation: digitIn 0.36s var(--ease-mech) forwards;
+    }
+
+    .digit-value.is-leaving {
+      animation: digitOut 0.34s var(--ease-mech) forwards;
+    }
+
+    @keyframes digitIn {
+      from {
+        transform: translateY(42%) scaleY(0.86);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes digitOut {
+      from {
+        transform: translateY(0) scaleY(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-42%) scaleY(0.86);
+        opacity: 0;
+      }
+    }
+
+    /* Status dramatis 10 detik terakhir */
+    body.is-final-ten .time-unit.is-seconds .digit-slot {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    body.is-final-ten .second-needle {
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .unit-foot {
+      margin-top: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       REL DETIK PRESISI (SWISS RAILWAY SWEEP)
+       ========================================================================== */
+    .sweep-section {
+      margin-top: clamp(1.25rem, 2.8vw, 2rem);
+      user-select: none;
+    }
+
+    .sweep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sweep-track {
+      position: relative;
+      height: 32px;
+      border-bottom: 1px solid var(--rule-strong);
+      cursor: crosshair;
+    }
+
+    .sweep-ticks {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .sweep-tick {
+      width: 1px;
+      background-color: var(--rule-strong);
+      height: 7px;
+      position: relative;
+    }
+
+    .sweep-tick.is-major {
+      height: 15px;
+      background-color: var(--ink-muted);
+    }
+
+    .sweep-tick.is-quarter {
+      height: 22px;
+      background-color: var(--ink);
+    }
+
+    .sweep-tick-label {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .sweep-tick:first-child .sweep-tick-label {
+      left: 0;
+      transform: none;
+    }
+
+    .sweep-tick:last-child .sweep-tick-label {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+
+    .sweep-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+      width: 0%;
+      pointer-events: none;
+      will-change: width;
+    }
+
+    .second-needle {
+      position: absolute;
+      bottom: -5px;
+      left: 0%;
+      width: 2px;
+      height: 28px;
+      background-color: var(--accent);
+      transform: translateX(-50%);
+      pointer-events: none;
+      will-change: left;
+    }
+
+    .second-needle::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      transform: translateX(-50%);
+    }
+
+    .sweep-tooltip {
+      position: absolute;
+      top: -32px;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      background-color: var(--ink);
+      color: var(--bg);
+      border-radius: 2px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      z-index: 6;
+    }
+
+    .sweep-track:hover .sweep-tooltip {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       STRIP ZONA WAKTU & SIMULASI
+       ========================================================================== */
+    .zone-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .zone-scroll {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      padding-right: 1.5rem;
+      max-width: 100%;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    }
+
+    .zone-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zone-pill {
+      white-space: nowrap;
+      padding: 0.42rem 0.78rem;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .zone-pill:hover {
+      color: var(--ink);
+      background-color: var(--bg-elev);
+    }
+
+    .zone-pill[aria-pressed="true"] {
+      color: var(--bg);
+      background-color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .zone-pill .zone-tag {
+      opacity: 0.72;
+      margin-left: 0.3rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .sim-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.44rem 0.85rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background-color: transparent;
+      transition: all 0.2s var(--ease-mech);
+      white-space: nowrap;
+    }
+
+    .sim-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sim-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FBF8F3;
+    }
+
+    /* ==========================================================================
+       BANNER PERAYAAN 2027 (DI TENGAH / OVERLAY HALUS)
+       ========================================================================== */
+    .celebration-banner {
+      display: none;
+      margin-top: 1.75rem;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      border: 1px solid var(--accent);
+      background-color: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+      text-align: center;
+      position: relative;
+      z-index: 45;
+      animation: fadeLift 0.7s var(--ease-mech) forwards;
+    }
+
+    body.is-celebrating .celebration-banner {
+      display: block;
+    }
+
+    .celebration-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    .celebration-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5.2vw, 3.8rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-bottom: 0.75rem;
+    }
+
+    .celebration-desc {
+      max-width: 540px;
+      margin: 0 auto 1.4rem;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .celebration-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary {
+      padding: 0.62rem 1.25rem;
+      background-color: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      color: #FBF8F3;
+    }
+
+    .btn-secondary {
+      padding: 0.62rem 1.25rem;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    @keyframes fadeLift {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       SEKSI DUA KOLOM: PROGRES 2026 & CAKRAWALA KOTA
+       ========================================================================== */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .split-col {
+      padding: clamp(2rem, 4.5vw, 3.25rem) 0;
+    }
+
+    .split-col:first-child {
+      padding-right: clamp(0rem, 3.5vw, 3rem);
+      border-right: 1px solid var(--rule);
+    }
+
+    .split-col:last-child {
+      padding-left: clamp(0rem, 3.5vw, 3rem);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .progress-big {
+      font-family: var(--font-sans);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-big .decimal {
+      font-size: 0.48em;
+      color: var(--ink-muted);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-big .pct {
+      font-size: 0.42em;
+      color: var(--accent);
+      margin-left: 0.12em;
+    }
+
+    .progress-caption {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.85rem;
+    }
+
+    /* Penggaris Bulan 2026 */
+    .year-ruler {
+      margin-bottom: 2rem;
+    }
+
+    .ruler-bar {
+      position: relative;
+      height: 10px;
+      background-color: var(--bg-elev);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      overflow: visible;
+    }
+
+    .ruler-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background-color: var(--ink);
+      width: 0%;
+      transition: width 0.4s linear;
+    }
+
+    .ruler-marker {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      width: 2px;
+      background-color: var(--accent);
+      transform: translateX(-50%);
+    }
+
+    .ruler-months {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      margin-top: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .ruler-months span.is-current {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Pengalih Satuan Sisa Waktu */
+    .unit-convert-block {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .convert-tabs {
+      display: flex;
+      gap: 0.9rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .convert-tab {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-bottom: 0.25rem;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .convert-tab:hover {
+      color: var(--ink);
+    }
+
+    .convert-tab[aria-pressed="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .convert-readout {
+      font-family: var(--font-sans);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .convert-readout span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-muted);
+      font-size: 0.88em;
+      margin-left: 0.3rem;
+    }
+
+    /* Daftar Cakrawala Kota */
+    .city-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .city-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.78rem 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      width: 100%;
+      transition: background-color 0.2s ease, padding-left 0.2s var(--ease-mech);
+    }
+
+    .city-row:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .city-row:hover {
+      background-color: var(--bg-elev);
+      padding-left: 0.85rem;
+    }
+
+    .city-row.is-active {
+      background-color: var(--bg-elev);
+    }
+
+    .city-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      min-width: 0;
+    }
+
+    .city-name {
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .city-active-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: none;
+    }
+
+    .city-row.is-active .city-active-dot {
+      display: inline-block;
+    }
+
+    .city-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .city-local-time {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .city-status {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      min-width: 82px;
+      white-space: nowrap;
+    }
+
+    .city-status.is-arrived {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       KAPSUL NIAT & RESOLUSI 2027
+       ========================================================================== */
+    .capsule-section {
+      padding: clamp(2.25rem, 5vw, 3.75rem) 0;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .capsule-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .capsule-intro h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .capsule-intro p {
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      max-width: 38ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-export-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: all 0.2s var(--ease-mech);
+    }
+
+    .card-export-btn:hover {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .card-export-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Form Niat Minimal */
+    .note-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .note-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 0.4rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .note-input-row:focus-within {
+      border-bottom-color: var(--accent);
+    }
+
+    .note-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--ink);
+      padding: 0.35rem 0;
+      min-width: 0;
+    }
+
+    .note-input::placeholder {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .note-submit {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.9rem;
+      background-color: var(--ink);
+      color: var(--bg);
+      border-radius: 2px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .note-submit:hover {
+      background-color: var(--accent);
+      color: #FBF8F3;
+    }
+
+    .category-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-right: 0.3rem;
+    }
+
+    .cat-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.58rem;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+    }
+
+    .cat-btn:hover {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .cat-btn[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+      animation: fadeLift 0.3s var(--ease-mech);
+    }
+
+    .note-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.18rem;
+      flex-shrink: 0;
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 2px;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .note-check:hover {
+      border-color: var(--accent);
+    }
+
+    .note-item.is-done .note-check {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .note-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .note-text {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      color: var(--ink);
+      word-break: break-word;
+      transition: opacity 0.2s ease;
+    }
+
+    .note-item.is-done .note-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .note-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .note-del {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      line-height: 1;
+      padding: 0.15rem 0.35rem;
+      color: var(--ink-muted);
+      opacity: 0.6;
+      transition: opacity 0.15s ease, color 0.15s ease;
+    }
+
+    .note-del:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .note-empty {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .note-empty p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.65rem;
+      font-style: italic;
+    }
+
+    .suggestion-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .suggestion-chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 0.32rem 0.65rem;
+      border: 1px dashed var(--rule-strong);
+      border-radius: 2px;
+      color: var(--ink-soft);
+      transition: all 0.18s ease;
+    }
+
+    .suggestion-chip:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1.5rem 0 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .shortcut-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 0.08rem 0.36rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      color: var(--ink-soft);
+      margin-right: 0.28rem;
+      font-size: 0.72rem;
+    }
+
+    /* ==========================================================================
+       MODE FOKUS (LAYAR PENUH MINIMALIS UNTUK TV / MONITOR MALAM TAHUN BARU)
+       ========================================================================== */
+    body.is-focus .editorial-split,
+    body.is-focus .capsule-section,
+    body.is-focus .site-footer {
+      display: none;
+    }
+
+    body.is-focus .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1420px;
+    }
+
+    body.is-focus .masthead {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem clamp(1rem, 3vw, 2.5rem);
+      border-bottom-color: transparent;
+      z-index: 60;
+      opacity: 0.7;
+      transition: opacity 0.25s ease;
+    }
+
+    body.is-focus .masthead:hover {
+      opacity: 1;
+    }
+
+    body.is-focus .hero {
+      border-bottom: none;
+      padding: 5.5rem 0 2.5rem;
+    }
+
+    body.is-focus .zone-strip {
+      border-bottom: none;
+      justify-content: center;
+    }
+
+    body.is-focus .digit-slot {
+      height: clamp(5rem, 17vw, 14rem);
+    }
+
+    body.is-focus .digit-value {
+      font-size: clamp(3rem, 12vw, 10.5rem);
+    }
+
+    /* ==========================================================================
+       MODAL KARTU PNG 2027
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--modal-backdrop);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-panel {
+      background-color: var(--bg);
+      border: 1px solid var(--rule-strong);
+      width: 100%;
+      max-width: 500px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.75rem;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+    }
+
+    .modal-close {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.2rem 0.5rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+    }
+
+    .card-preview-wrap {
+      display: flex;
+      justify-content: center;
+      background-color: var(--bg-elev);
+      padding: 0.85rem;
+      border: 1px solid var(--rule);
+    }
+
+    #share-canvas {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast ringan */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      padding: 0.55rem 1rem;
+      border-radius: 2px;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-mech);
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIF MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .editorial-split,
+      .capsule-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .split-col:first-child {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .split-col:last-child {
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .brand-sub {
+        display: none;
+      }
+
+      .ctrl-label-hide {
+        display: none;
+      }
+
+      .ctrl-btn {
+        padding: 0 0.55rem;
+      }
+
+      .live-clock-meta {
+        align-items: flex-start;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .time-unit:nth-child(3) {
+        border-left: none;
+      }
+
+      .time-unit:nth-child(1),
+      .time-unit:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .digit-slot {
+        height: clamp(4.2rem, 22vw, 6.2rem);
+      }
+
+      .digit-value {
+        font-size: clamp(2.6rem, 13.5vw, 4.3rem);
+      }
+
+      .city-row {
+        grid-template-columns: 1fr auto;
+      }
+
+      .city-local-time {
+        display: none;
+      }
+
+      .shortcut-hints {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="kertas">
+  <div class="grain-layer" aria-hidden="true"></div>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="brand">
+        <svg class="dial-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.25" />
+          <line x1="16" y1="2.5" x2="16" y2="5.5" stroke="currentColor" stroke-width="1.25" />
+          <line x1="16" y1="26.5" x2="16" y2="29.5" stroke="currentColor" stroke-width="1.25" />
+          <line x1="2.5" y1="16" x2="5.5" y2="16" stroke="currentColor" stroke-width="1.25" />
+          <line x1="26.5" y1="16" x2="29.5" y2="16" stroke="currentColor" stroke-width="1.25" />
+          <g id="dial-hand" class="dial-hand">
+            <line x1="16" y1="16" x2="16" y2="6.5" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" />
+            <circle cx="16" cy="6.5" r="1.4" fill="var(--accent)" />
+          </g>
+          <circle cx="16" cy="16" r="1.7" fill="currentColor" />
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-title">2026<span class="arrow">→</span>2027</span>
+          <span class="brand-sub">Edisi Waktu</span>
+        </div>
+      </div>
+
+      <nav class="header-controls" aria-label="Pengaturan tampilan">
+        <button id="btn-sound" class="ctrl-btn is-accent" type="button" aria-pressed="false" title="Aktifkan suara detak & lonceng (M)">
+          <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span class="ctrl-label-hide" id="label-sound">Suara</span>
+        </button>
+
+        <div class="ctrl-divider" aria-hidden="true"></div>
+
+        <button id="btn-theme" class="ctrl-btn" type="button" aria-pressed="false" title="Ganti suasana Kertas / Obsidian (T)">
+          <svg id="icon-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+          <svg id="icon-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="ctrl-label-hide" id="label-theme">Obsidian</span>
+        </button>
+
+        <button id="btn-focus" class="ctrl-btn" type="button" aria-pressed="false" title="Mode fokus layar penuh (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+          <span class="ctrl-label-hide" id="label-focus">Fokus</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- HERO COUNTDOWN -->
+    <main>
+      <section class="hero" aria-label="Hitung mundur menuju tahun 2027">
+        <div class="hero-meta">
+          <h1 class="hero-heading">Menuju tahun baru <em>2027</em></h1>
+          <div class="live-clock-meta">
+            <span id="target-subtitle">Target: 1 Januari 2027 · 00:00 WIB</span>
+            <span>Sekarang: <strong id="current-local-time">—</strong></span>
+          </div>
+        </div>
+
+        <div class="countdown-grid" role="timer" aria-live="off" aria-atomic="true">
+          <div class="time-unit" id="unit-days">
+            <div class="unit-header">
+              <span class="unit-label">Hari</span>
+              <span class="unit-index">01</span>
+            </div>
+            <div class="digit-row" id="digits-days"></div>
+            <span class="unit-foot" id="foot-days">Menuju 1 Jan</span>
+          </div>
+
+          <div class="time-unit" id="unit-hours">
+            <div class="unit-header">
+              <span class="unit-label">Jam</span>
+              <span class="unit-index">02</span>
+            </div>
+            <div class="digit-row" id="digits-hours"></div>
+            <span class="unit-foot" id="foot-hours">Format 24 jam</span>
+          </div>
+
+          <div class="time-unit" id="unit-minutes">
+            <div class="unit-header">
+              <span class="unit-label">Menit</span>
+              <span class="unit-index">03</span>
+            </div>
+            <div class="digit-row" id="digits-minutes"></div>
+            <span class="unit-foot" id="foot-minutes">Dalam satu jam</span>
+          </div>
+
+          <div class="time-unit is-seconds" id="unit-seconds">
+            <div class="unit-header">
+              <span class="unit-label">Detik</span>
+              <span class="unit-index">04</span>
+            </div>
+            <div class="digit-row" id="digits-seconds"></div>
+            <span class="unit-foot" id="foot-seconds">000 ms</span>
+          </div>
+        </div>
+
+        <!-- Rel detik presisi bergaya jam stasiun Swiss -->
+        <div class="sweep-section" aria-label="Indikator putaran detik">
+          <div class="sweep-header">
+            <span style="white-space:nowrap">Putaran detik</span>
+            <span id="sweep-readout" style="white-space:nowrap">00.0 / 60.0 dtk</span>
+          </div>
+          <div class="sweep-track" id="sweep-track">
+            <div class="sweep-ticks" id="sweep-ticks"></div>
+            <div class="sweep-progress" id="sweep-progress"></div>
+            <div class="second-needle" id="second-needle"></div>
+            <div class="sweep-tooltip" id="sweep-tooltip">00.0s</div>
+          </div>
+        </div>
+
+        <!-- Banner perayaan saat 00:00:00 atau simulasi -->
+        <div class="celebration-banner" id="celebration-banner" role="status" aria-live="polite">
+          <p class="celebration-kicker" id="celeb-kicker">Selamat datang babak baru</p>
+          <h2 class="celebration-title">Selamat Tahun Baru 2027</h2>
+          <p class="celebration-desc" id="celeb-desc">
+            Semoga hari-hari mendatang membawa ketenangan, kesehatan, dan keberanian untuk menuntaskan apa yang berarti bagi Anda. Klik langit di mana saja untuk menyalakan kembang api tambahan.
+          </p>
+          <div class="celebration-actions">
+            <button type="button" class="btn-primary" id="btn-burst">Nyalakan Kembang Api</button>
+            <button type="button" class="btn-secondary" id="btn-open-card-celeb">Buat Kartu 2027</button>
+            <button type="button" class="btn-secondary" id="btn-exit-sim">Kembali ke Waktu Asli</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEMILIH ZONA WAKTU & SIMULASI -->
+      <div class="zone-strip">
+        <div class="zone-scroll" id="zone-strip" role="group" aria-label="Pilih zona waktu target"></div>
+        <div class="sim-controls">
+          <button type="button" class="sim-btn" id="btn-simulate" aria-pressed="false" title="Uji hitung mundur 10 detik terakhir menuju 2027 (P)">
+            Uji 10 Detik Terakhir
+          </button>
+        </div>
+      </div>
+
+      <!-- PROGRES 2026 & CAKRAWALA KOTA -->
+      <section class="editorial-split" aria-label="Progres tahun 2026 dan waktu kota dunia">
+        <div class="split-col">
+          <div class="section-kicker">
+            <span>Progres Tahun 2026</span>
+            <span id="year-day-count">Hari ke-— / 365</span>
+          </div>
+
+          <div class="progress-big" id="progress-big">
+            <span id="prog-int">98</span><span class="decimal" id="prog-dec">.0000</span><span class="pct">%</span>
+          </div>
+          <p class="progress-caption" id="progress-caption">Menghitung sisa lembaran tahun ini…</p>
+
+          <div class="year-ruler">
+            <div class="ruler-bar">
+              <div class="ruler-fill" id="ruler-fill"></div>
+              <div class="ruler-marker" id="ruler-marker"></div>
+            </div>
+            <div class="ruler-months" id="ruler-months" aria-hidden="true"></div>
+          </div>
+
+          <div class="unit-convert-block">
+            <div class="convert-tabs" role="group" aria-label="Konversi sisa waktu">
+              <button type="button" class="convert-tab" data-convert="hours" aria-pressed="true">Total Jam</button>
+              <button type="button" class="convert-tab" data-convert="minutes" aria-pressed="false">Total Menit</button>
+              <button type="button" class="convert-tab" data-convert="seconds" aria-pressed="false">Total Detik</button>
+              <button type="button" class="convert-tab" data-convert="weeks" aria-pressed="false">Minggu</button>
+            </div>
+            <div class="convert-readout" id="convert-readout">—</div>
+          </div>
+        </div>
+
+        <div class="split-col">
+          <div class="section-kicker">
+            <span>Urutan Menyambut 2027</span>
+            <span>Klik kota untuk ganti</span>
+          </div>
+          <div class="city-list" id="city-list"></div>
+        </div>
+      </section>
+
+      <!-- KAPSUL NIAT & KARTU PNG 2027 -->
+      <section class="capsule-section" aria-label="Kapsul niat dan resolusi tahun 2027">
+        <div class="capsule-grid">
+          <div class="capsule-intro">
+            <div class="section-kicker">
+              <span>Kapsul Waktu Lokal</span>
+              <span id="note-count">0 catatan</span>
+            </div>
+            <h2>Catatan kecil sebelum kalender berganti.</h2>
+            <p>
+              Simpan hingga enam niat sederhana untuk 2027 langsung di peramban Anda. Tanpa akun, tanpa pelacakan—bisa diunduh menjadi kartu bergambar siap bagikan.
+            </p>
+            <button type="button" class="card-export-btn" id="btn-open-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Unduh Kartu 2027 (PNG)
+            </button>
+          </div>
+
+          <div>
+            <form class="note-form" id="note-form" autocomplete="off">
+              <div class="note-input-row">
+                <label for="note-input" class="sr-only">Tulis niat atau target untuk 2027</label>
+                <input id="note-input" class="note-input" type="text" maxlength="90" placeholder="Tulis satu niat untuk 2027…" />
+                <button type="submit" class="note-submit">Simpan</button>
+              </div>
+              <div class="category-row" role="group" aria-label="Pilih kategori niat">
+                <span class="cat-label">Kategori:</span>
+                <button type="button" class="cat-btn" data-cat="Pribadi" aria-pressed="true">Pribadi</button>
+                <button type="button" class="cat-btn" data-cat="Karier" aria-pressed="false">Karier</button>
+                <button type="button" class="cat-btn" data-cat="Sehat" aria-pressed="false">Sehat</button>
+                <button type="button" class="cat-btn" data-cat="Belajar" aria-pressed="false">Belajar</button>
+              </div>
+            </form>
+
+            <ul class="note-list" id="note-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="shortcut-hints" aria-label="Pintasan papan ketik">
+        <span><kbd class="kbd">T</kbd>Tema</span>
+        <span><kbd class="kbd">M</kbd>Suara</span>
+        <span><kbd class="kbd">F</kbd>Fokus</span>
+        <span><kbd class="kbd">P</kbd>Uji 10 Detik</span>
+      </div>
+      <span>Edisi Waktu · Presisi kalender 2026–2027</span>
+    </footer>
+  </div>
+
+  <!-- MODAL EKSPOR KARTU PNG -->
+  <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-card-title">Kartu Waktu 2027</h3>
+        <button type="button" class="modal-close" id="btn-close-modal" aria-label="Tutup pratinjau kartu">Tutup ×</button>
+      </div>
+      <div class="card-preview-wrap">
+        <canvas id="share-canvas" width="1080" height="1350"></canvas>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="btn-card-swap-theme">Ganti Warna Kartu</button>
+        <button type="button" class="btn-primary" id="btn-download-card">Unduh PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. KONFIGURASI ZONA WAKTU & UTILITAS TANGGAL PRESISI (DST-AWARE)
+         ---------------------------------------------------------------------- */
+      const ZONES = [
+        { id: 'Asia/Jakarta', label: 'Jakarta', code: 'WIB', country: 'Indonesia' },
+        { id: 'Asia/Makassar', label: 'Bali / Makassar', code: 'WITA', country: 'Indonesia' },
+        { id: 'Asia/Jayapura', label: 'Jayapura', code: 'WIT', country: 'Indonesia' },
+        { id: 'Australia/Sydney', label: 'Sydney', code: 'AEDT', country: 'Australia' },
+        { id: 'Asia/Tokyo', label: 'Tokyo', code: 'JST', country: 'Jepang' },
+        { id: 'Europe/London', label: 'London', code: 'GMT', country: 'Inggris' },
+        { id: 'America/New_York', label: 'New York', code: 'EST', country: 'AS' }
+      ];
+
+      const MONTH_SHORT = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+      const MONTH_FULL = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const SUGGESTIONS = [
+        { text: 'Tidur lebih teratur sebelum tengah malam', cat: 'Sehat' },
+        { text: 'Selesaikan satu proyek pribadi sampai tuntas', cat: 'Karier' },
+        { text: 'Baca minimal 12 buku tahun ini', cat: 'Belajar' }
+      ];
+
+      const STORAGE_KEY_NOTES = 'edisi_waktu_2027_notes';
+      const STORAGE_KEY_THEME = 'edisi_waktu_2027_theme';
+      const STORAGE_KEY_ZONE = 'edisi_waktu_2027_zone';
+
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      // Hitung offset zona waktu dalam milidetik secara akurat pada timestamp tertentu
+      function getZoneOffsetMs(ts, timeZone) {
+        try {
+          const dtf = new Intl.DateTimeFormat('en-US', {
+            timeZone,
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hourCycle: 'h23'
+          });
+          const parts = {};
+          for (const p of dtf.formatToParts(new Date(ts))) {
+            parts[p.type] = p.value;
+          }
+          const h = parts.hour === '24' ? 0 : Number(parts.hour);
+          const asUTC = Date.UTC(
+            Number(parts.year),
+            Number(parts.month) - 1,
+            Number(parts.day),
+            h,
+            Number(parts.minute),
+            Number(parts.second)
+          );
+          return asUTC - ts;
+        } catch (_) {
+          return -new Date(ts).getTimezoneOffset() * 60000;
+        }
+      }
+
+      // Epoch UTC presisi saat clock di timeZone menunjukkan YYYY-01-01 00:00:00
+      function getNewYearEpoch(year, timeZone) {
+        const utcGuess = Date.UTC(year, 0, 1, 0, 0, 0);
+        const off1 = getZoneOffsetMs(utcGuess, timeZone);
+        const candidate = utcGuess - off1;
+        const off2 = getZoneOffsetMs(candidate, timeZone);
+        return utcGuess - off2;
+      }
+
+      function formatOffsetLabel(ts, timeZone) {
+        const mins = Math.round(getZoneOffsetMs(ts, timeZone) / 60000);
+        const sign = mins >= 0 ? '+' : '−';
+        const abs = Math.abs(mins);
+        const hh = Math.floor(abs / 60);
+        const mm = abs % 60;
+        return mm === 0 ? `UTC${sign}${hh}` : `UTC${sign}${hh}:${String(mm).padStart(2, '0')}`;
+      }
+
+      function formatNumberID(n) {
+        return new Intl.NumberFormat('id-ID').format(n);
+      }
+
+      // Deteksi zona awal: prioritaskan Indonesia bila cocok, fallback Jakarta (WIB)
+      function detectInitialZone() {
+        const saved = safeGetStorage(STORAGE_KEY_ZONE);
+        if (saved && ZONES.some(z => z.id === saved)) return saved;
+        try {
+          const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (browserTz === 'Asia/Pontianak') return 'Asia/Jakarta';
+          if (ZONES.some(z => z.id === browserTz)) return browserTz;
+        } catch (_) {}
+        return 'Asia/Jakarta';
+      }
+
+      /* ----------------------------------------------------------------------
+         2. STATE APLIKASI
+         ---------------------------------------------------------------------- */
+      const state = {
+        zoneId: detectInitialZone(),
+        theme: 'kertas',
+        cardTheme: 'kertas',
+        soundOn: false,
+        focusMode: false,
+        convertUnit: 'hours',
+        selectedCat: 'Pribadi',
+        simMode: false,
+        simStartReal: 0,
+        simDurationMs: 10500, // 10.5 detik sebelum 00:00:00
+        celebrating: false,
+        hasCelebratedCurrentRun: false,
+        lastSecondKey: -1,
+        notes: []
+      };
+
+      try {
+        const rawNotes = safeGetStorage(STORAGE_KEY_NOTES);
+        if (rawNotes) {
+          const parsed = JSON.parse(rawNotes);
+          if (Array.isArray(parsed)) state.notes = parsed.slice(0, 6);
+        }
+      } catch (_) {}
+
+      const savedTheme = safeGetStorage(STORAGE_KEY_THEME);
+      let userPinnedTheme = false;
+      if (savedTheme === 'kertas' || savedTheme === 'obsidian') {
+        state.theme = savedTheme;
+        userPinnedTheme = true;
+      } else if (document.documentElement.classList.contains('dark')) {
+        state.theme = 'obsidian';
+      } else if (!document.documentElement.classList.contains('light') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        state.theme = 'obsidian';
+      }
+      state.cardTheme = state.theme;
+
+      /* ----------------------------------------------------------------------
+         3. REFERENSI DOM
+         ---------------------------------------------------------------------- */
+      const el = {
+        dialHand: document.getElementById('dial-hand'),
+        btnSound: document.getElementById('btn-sound'),
+        iconSoundOff: document.getElementById('icon-sound-off'),
+        iconSoundOn: document.getElementById('icon-sound-on'),
+        btnTheme: document.getElementById('btn-theme'),
+        iconMoon: document.getElementById('icon-theme-moon'),
+        iconSun: document.getElementById('icon-theme-sun'),
+        labelTheme: document.getElementById('label-theme'),
+        btnFocus: document.getElementById('btn-focus'),
+        labelFocus: document.getElementById('label-focus'),
+        targetSubtitle: document.getElementById('target-subtitle'),
+        currentLocalTime: document.getElementById('current-local-time'),
+        digitsDays: document.getElementById('digits-days'),
+        digitsHours: document.getElementById('digits-hours'),
+        digitsMinutes: document.getElementById('digits-minutes'),
+        digitsSeconds: document.getElementById('digits-seconds'),
+        footDays: document.getElementById('foot-days'),
+        footSeconds: document.getElementById('foot-seconds'),
+        sweepTrack: document.getElementById('sweep-track'),
+        sweepTicks: document.getElementById('sweep-ticks'),
+        sweepProgress: document.getElementById('sweep-progress'),
+        secondNeedle: document.getElementById('second-needle'),
+        sweepTooltip: document.getElementById('sweep-tooltip'),
+        sweepReadout: document.getElementById('sweep-readout'),
+        zoneStrip: document.getElementById('zone-strip'),
+        btnSimulate: document.getElementById('btn-simulate'),
+        btnBurst: document.getElementById('btn-burst'),
+        btnExitSim: document.getElementById('btn-exit-sim'),
+        btnOpenCardCeleb: document.getElementById('btn-open-card-celeb'),
+        celebKicker: document.getElementById('celeb-kicker'),
+        celebDesc: document.getElementById('celeb-desc'),
+        yearDayCount: document.getElementById('year-day-count'),
+        progInt: document.getElementById('prog-int'),
+        progDec: document.getElementById('prog-dec'),
+        progressCaption: document.getElementById('progress-caption'),
+        rulerFill: document.getElementById('ruler-fill'),
+        rulerMarker: document.getElementById('ruler-marker'),
+        rulerMonths: document.getElementById('ruler-months'),
+        convertReadout: document.getElementById('convert-readout'),
+        cityList: document.getElementById('city-list'),
+        noteForm: document.getElementById('note-form'),
+        noteInput: document.getElementById('note-input'),
+        noteList: document.getElementById('note-list'),
+        noteCount: document.getElementById('note-count'),
+        btnOpenCard: document.getElementById('btn-open-card'),
+        cardModal: document.getElementById('card-modal'),
+        btnCloseModal: document.getElementById('btn-close-modal'),
+        btnCardSwapTheme: document.getElementById('btn-card-swap-theme'),
+        btnDownloadCard: document.getElementById('btn-download-card'),
+        shareCanvas: document.getElementById('share-canvas'),
+        fireworksCanvas: document.getElementById('fireworks-canvas'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('is-show'), 2200);
+      }
+
+      /* ----------------------------------------------------------------------
+         4. MESIN AUDIO (WEB AUDIO API — DETAK MEKANIK & LONCENG KUNINGAN)
+         ---------------------------------------------------------------------- */
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTick(isUrgent) {
+        if (!state.soundOn) return;
+        try {
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          // Suara escapement jam mekanik lembut
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = isUrgent ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(isUrgent ? 520 : 1200, now);
+          osc.frequency.exponentialRampToValueAtTime(isUrgent ? 190 : 280, now + 0.04);
+          gain.gain.setValueAtTime(isUrgent ? 0.08 : 0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (isUrgent ? 0.08 : 0.045));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } catch (_) {}
+      }
+
+      function playMidnightChime() {
+        if (!state.soundOn) return;
+        try {
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          // Akor lonceng hangat Cmaj9-ish
+          const freqs = [261.63, 392.00, 523.25, 659.25, 987.77];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const start = now + idx * 0.14;
+            osc.frequency.setValueAtTime(f, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.075 / (1 + idx * 0.25), start + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 3.6);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 3.7);
+          });
+        } catch (_) {}
+      }
+
+      /* ----------------------------------------------------------------------
+         5. MESIN KEMBANG API KANVAS (PALET EMAS CHAMPAGNE & VERMILION)
+         ---------------------------------------------------------------------- */
+      const fwCtx = el.fireworksCanvas.getContext('2d');
+      let fwParticles = [];
+      let fwRunning = false;
+      let fwAutoTimer = 0;
+
+      const FW_PALETTE_DARK = ['#E85535', '#F0CF85', '#F5EFE2', '#D88B4F', '#C7A052'];
+      const FW_PALETTE_LIGHT = ['#CC4122', '#A67926', '#2C2824', '#C46433', '#7A5618'];
+
+      function resizeFireworks() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        el.fireworksCanvas.width = Math.floor(window.innerWidth * dpr);
+        el.fireworksCanvas.height = Math.floor(window.innerHeight * dpr);
+        fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnBurst(x, y, count = 48) {
+        const palette = state.theme === 'obsidian' ? FW_PALETTE_DARK : FW_PALETTE_LIGHT;
+        const primaryColor = palette[Math.floor(Math.random() * palette.length)];
+        const secondaryColor = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+          const speed = 1.6 + Math.random() * 4.4;
+          fwParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.4,
+            alpha: 1,
+            decay: 0.0085 + Math.random() * 0.011,
+            size: 1.6 + Math.random() * 2.2,
+            color: i % 3 === 0 ? secondaryColor : primaryColor,
+            prevX: x,
+            prevY: y
+          });
+        }
+        if (!fwRunning) {
+          fwRunning = true;
+          requestAnimationFrame(stepFireworks);
+        }
+      }
+
+      function launchRandomBursts(num = 2) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        for (let i = 0; i < num; i++) {
+          const x = w * (0.18 + Math.random() * 0.64);
+          const y = h * (0.16 + Math.random() * 0.36);
+          spawnBurst(x, y, 42 + Math.floor(Math.random() * 24));
+        }
+      }
+
+      function stepFireworks() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        fwCtx.clearRect(0, 0, w, h);
+
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.prevX = p.x;
+          p.prevY = p.y;
+          p.vx *= 0.985;
+          p.vy = p.vy * 0.985 + 0.048; // gravitasi halus
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0.01) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+
+          fwCtx.save();
+          fwCtx.globalAlpha = Math.max(0, p.alpha);
+          fwCtx.strokeStyle = p.color;
+          fwCtx.lineWidth = p.size;
+          fwCtx.lineCap = 'round';
+          fwCtx.beginPath();
+          fwCtx.moveTo(p.prevX, p.prevY);
+          fwCtx.lineTo(p.x, p.y);
+          fwCtx.stroke();
+          fwCtx.restore();
+        }
+
+        if (state.celebrating) {
+          fwAutoTimer++;
+          if (fwAutoTimer > 78 && fwParticles.length < 180) {
+            fwAutoTimer = 0;
+            launchRandomBursts(1);
+          }
+        }
+
+        if (fwParticles.length > 0 || state.celebrating) {
+          requestAnimationFrame(stepFireworks);
+        } else {
+          fwRunning = false;
+          fwCtx.clearRect(0, 0, w, h);
+        }
+      }
+
+      window.addEventListener('resize', resizeFireworks);
+      resizeFireworks();
+
+      document.addEventListener('click', (e) => {
+        if (!state.celebrating) return;
+        if (e.target.closest('button, input, a, .modal-panel, .modal-backdrop.is-open, .note-form')) return;
+        spawnBurst(e.clientX, e.clientY, 54);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. KOMPONEN UI: DRUM DIGIT, REL DETIK, ZONA WAKTU, KOTA
+         ---------------------------------------------------------------------- */
+      const digitCache = {
+        days: '',
+        hours: '',
+        minutes: '',
+        seconds: ''
+      };
+
+      function updateDigitGroup(container, key, strValue) {
+        const prev = digitCache[key];
+        if (prev === strValue) return;
+        digitCache[key] = strValue;
+
+        // Pastikan jumlah slot sesuai
+        while (container.children.length < strValue.length) {
+          const slot = document.createElement('div');
+          slot.className = 'digit-slot';
+          const span = document.createElement('span');
+          span.className = 'digit-value';
+          slot.appendChild(span);
+          container.appendChild(slot);
+        }
+        while (container.children.length > strValue.length) {
+          container.removeChild(container.lastElementChild);
+        }
+
+        for (let i = 0; i < strValue.length; i++) {
+          const ch = strValue[i];
+          const slot = container.children[i];
+          const existing = slot.querySelector('.digit-value:not(.is-leaving)');
+          if (existing && existing.textContent === ch) continue;
+
+          if (!prev) {
+            if (existing) existing.textContent = ch;
+            continue;
+          }
+
+          if (existing) {
+            existing.classList.add('is-leaving');
+            existing.classList.remove('is-entering');
+            setTimeout(() => {
+              if (existing.parentNode === slot) slot.removeChild(existing);
+            }, 350);
+          }
+
+          const incoming = document.createElement('span');
+          incoming.className = 'digit-value is-entering';
+          incoming.textContent = ch;
+          slot.appendChild(incoming);
+        }
+      }
+
+      // Bangun tick rel detik
+      function buildSweepTicks() {
+        el.sweepTicks.innerHTML = '';
+        for (let i = 0; i <= 60; i++) {
+          const tick = document.createElement('div');
+          tick.className = 'sweep-tick';
+          if (i % 15 === 0) {
+            tick.classList.add('is-quarter');
+            const lbl = document.createElement('span');
+            lbl.className = 'sweep-tick-label';
+            lbl.textContent = String(i).padStart(2, '0');
+            tick.appendChild(lbl);
+          } else if (i % 5 === 0) {
+            tick.classList.add('is-major');
+          }
+          el.sweepTicks.appendChild(tick);
+        }
+      }
+
+      // Tooltip interaktif saat kursor melewati rel detik
+      el.sweepTrack.addEventListener('mousemove', (e) => {
+        const rect = el.sweepTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const secVal = (ratio * 60).toFixed(1);
+        el.sweepTooltip.style.left = `${ratio * 100}%`;
+        el.sweepTooltip.textContent = `${secVal} dtk`;
+      });
+
+      // Bangun strip zona waktu
+      function renderZoneStrip() {
+        el.zoneStrip.innerHTML = '';
+        ZONES.forEach(z => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'zone-pill';
+          btn.setAttribute('aria-pressed', String(z.id === state.zoneId));
+          btn.innerHTML = `${z.label}<span class="zone-tag">${z.code}</span>`;
+          btn.addEventListener('click', () => selectZone(z.id));
+          el.zoneStrip.appendChild(btn);
+        });
+      }
+
+      function selectZone(zoneId) {
+        if (state.zoneId === zoneId && !state.simMode) return;
+        state.zoneId = zoneId;
+        safeSetStorage(STORAGE_KEY_ZONE, zoneId);
+        if (state.simMode) stopSimulation();
+        renderZoneStrip();
+        renderCityList(Date.now());
+        updateMetadataLabels(Date.now());
+        const zone = ZONES.find(z => z.id === zoneId);
+        if (zone) showToast(`Target diganti ke ${zone.label} (${zone.code})`);
+      }
+
+      // Bangun label bulan penggaris tahun 2026
+      function buildMonthRuler() {
+        el.rulerMonths.innerHTML = '';
+        MONTH_SHORT.forEach((m, idx) => {
+          const s = document.createElement('span');
+          s.textContent = m;
+          s.dataset.month = String(idx);
+          el.rulerMonths.appendChild(s);
+        });
+      }
+
+      // Bangun & perbarui daftar cakrawala kota
+      let cityRowEls = {};
+      function buildCityList() {
+        el.cityList.innerHTML = '';
+        cityRowEls = {};
+        // Urutkan berdasarkan kota yang paling cepat masuk 2027 (epoch terkecil)
+        const sorted = [...ZONES].sort((a, b) => getNewYearEpoch(2027, a.id) - getNewYearEpoch(2027, b.id));
+        const now = Date.now();
+        sorted.forEach(z => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'city-row';
+          if (z.id === state.zoneId) btn.classList.add('is-active');
+          btn.innerHTML = `
+            <span class="city-name-wrap">
+              <span class="city-name"><span class="city-active-dot"></span>${z.label}</span>
+              <span class="city-meta">${z.code} · ${formatOffsetLabel(now, z.id)}</span>
+            </span>
+            <span class="city-local-time">—</span>
+            <span class="city-status">—</span>
+          `;
+          btn.addEventListener('click', () => selectZone(z.id));
+          el.cityList.appendChild(btn);
+          cityRowEls[z.id] = {
+            root: btn,
+            time: btn.querySelector('.city-local-time'),
+            status: btn.querySelector('.city-status')
+          };
+        });
+      }
+
+      function renderCityList(nowMs) {
+        ZONES.forEach(z => {
+          const refs = cityRowEls[z.id];
+          if (!refs) return;
+          refs.root.classList.toggle('is-active', z.id === state.zoneId);
+
+          try {
+            refs.time.textContent = new Intl.DateTimeFormat('id-ID', {
+              timeZone: z.id,
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hourCycle: 'h23'
+            }).format(new Date(nowMs)).replace(/\./g, ':');
+          } catch (_) {
+            refs.time.textContent = '—';
+          }
+
+          const diff = getNewYearEpoch(2027, z.id) - nowMs;
+          if (diff <= 0) {
+            refs.status.textContent = 'Sudah 2027';
+            refs.status.classList.add('is-arrived');
+          } else {
+            refs.status.classList.remove('is-arrived');
+            const totalMin = Math.floor(diff / 60000);
+            const d = Math.floor(totalMin / 1440);
+            const h = Math.floor((totalMin % 1440) / 60);
+            const m = totalMin % 60;
+            if (d > 0) {
+              refs.status.textContent = `${d}h ${String(h).padStart(2, '0')}j`;
+            } else {
+              refs.status.textContent = `${h}j ${String(m).padStart(2, '0')}m`;
+            }
+          }
+        });
+      }
+
+      function updateMetadataLabels(nowMs) {
+        const zone = ZONES.find(z => z.id === state.zoneId) || ZONES[0];
+        el.targetSubtitle.textContent = state.simMode
+          ? `Mode simulasi · Menuju 00:00 (${zone.code})`
+          : `Target: 1 Januari 2027 · 00:00 ${zone.code} (${formatOffsetLabel(nowMs, zone.id)})`;
+
+        try {
+          const fmt = new Intl.DateTimeFormat('id-ID', {
+            timeZone: zone.id,
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hourCycle: 'h23'
+          }).format(new Date(nowMs));
+          el.currentLocalTime.textContent = fmt;
+        } catch (_) {
+          el.currentLocalTime.textContent = new Date(nowMs).toLocaleString('id-ID');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. KONTROL TEMA, SUARA, FOKUS & SIMULASI
+         ---------------------------------------------------------------------- */
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.body.setAttribute('data-theme', theme);
+        const isDark = theme === 'obsidian';
+        el.btnTheme.setAttribute('aria-pressed', String(isDark));
+        el.iconMoon.style.display = isDark ? 'none' : 'block';
+        el.iconSun.style.display = isDark ? 'block' : 'none';
+        el.labelTheme.textContent = isDark ? 'Kertas' : 'Obsidian';
+      }
+
+      function toggleTheme() {
+        userPinnedTheme = true;
+        const next = state.theme === 'kertas' ? 'obsidian' : 'kertas';
+        applyTheme(next);
+        state.cardTheme = next;
+        safeSetStorage(STORAGE_KEY_THEME, next);
+        showToast(next === 'obsidian' ? 'Suasana Obsidian aktif' : 'Suasana Kertas aktif');
+      }
+
+      function toggleSound() {
+        state.soundOn = !state.soundOn;
+        el.btnSound.setAttribute('aria-pressed', String(state.soundOn));
+        el.iconSoundOff.style.display = state.soundOn ? 'none' : 'block';
+        el.iconSoundOn.style.display = state.soundOn ? 'block' : 'none';
+        if (state.soundOn) {
+          ensureAudio();
+          playTick(false);
+          showToast('Suara detak mekanik aktif');
+        } else {
+          showToast('Suara dimatikan');
+        }
+      }
+
+      function toggleFocus() {
+        state.focusMode = !state.focusMode;
+        document.body.classList.toggle('is-focus', state.focusMode);
+        el.btnFocus.setAttribute('aria-pressed', String(state.focusMode));
+        el.labelFocus.textContent = state.focusMode ? 'Keluar' : 'Fokus';
+        try {
+          if (state.focusMode && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else if (!state.focusMode && document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function startSimulation() {
+        state.simMode = true;
+        state.simStartReal = Date.now();
+        state.celebrating = false;
+        state.hasCelebratedCurrentRun = false;
+        document.body.classList.remove('is-celebrating');
+        el.btnSimulate.classList.add('is-active');
+        el.btnSimulate.setAttribute('aria-pressed', 'true');
+        el.btnSimulate.textContent = 'Hentikan Simulasi';
+        showToast('Simulasi dimulai — 10 detik menuju 2027');
+      }
+
+      function stopSimulation() {
+        state.simMode = false;
+        state.celebrating = false;
+        state.hasCelebratedCurrentRun = false;
+        document.body.classList.remove('is-celebrating', 'is-final-ten');
+        el.btnSimulate.classList.remove('is-active');
+        el.btnSimulate.setAttribute('aria-pressed', 'false');
+        el.btnSimulate.textContent = 'Uji 10 Detik Terakhir';
+        updateMetadataLabels(Date.now());
+      }
+
+      function triggerCelebration(isSimulated) {
+        if (state.hasCelebratedCurrentRun) return;
+        state.hasCelebratedCurrentRun = true;
+        state.celebrating = true;
+        document.body.classList.add('is-celebrating');
+        document.body.classList.remove('is-final-ten');
+
+        const zone = ZONES.find(z => z.id === state.zoneId) || ZONES[0];
+        el.celebKicker.textContent = isSimulated
+          ? `Pratinjau Malam Tahun Baru · ${zone.label}`
+          : `Resmi memasuki 2027 · ${zone.label} (${zone.code})`;
+
+        if (state.notes.length > 0) {
+          el.celebDesc.textContent = `Anda menyimpan ${state.notes.length} niat di kapsul waktu lokal. Semoga satu per satu tumbuh menjadi cerita baik sepanjang 2027. Klik langit untuk kembang api tambahan.`;
+        } else {
+          el.celebDesc.textContent = 'Semoga hari-hari mendatang membawa ketenangan, kesehatan, dan keberanian untuk menuntaskan apa yang berarti bagi Anda. Klik langit di mana saja untuk menyalakan kembang api tambahan.';
+        }
+
+        el.btnExitSim.style.display = isSimulated ? 'inline-block' : 'none';
+        playMidnightChime();
+        launchRandomBursts(3);
+      }
+
+      /* ----------------------------------------------------------------------
+         8. KAPSUL NIAT & RESOLUSI 2027
+         ---------------------------------------------------------------------- */
+      function saveNotes() {
+        safeSetStorage(STORAGE_KEY_NOTES, JSON.stringify(state.notes));
+      }
+
+      function addNote(text, cat) {
+        const clean = text.trim();
+        if (!clean) return;
+        if (state.notes.length >= 6) {
+          showToast('Maksimal 6 catatan agar tetap fokus');
+          return;
+        }
+        state.notes.unshift({
+          id: Date.now() + Math.random().toString(36).slice(2, 6),
+          text: clean,
+          cat: cat || state.selectedCat,
+          done: false
+        });
+        saveNotes();
+        renderNotes();
+      }
+
+      function renderNotes() {
+        el.noteCount.textContent = `${state.notes.length} / 6 catatan`;
+        el.noteList.innerHTML = '';
+
+        if (state.notes.length === 0) {
+          const empty = document.createElement('li');
+          empty.className = 'note-empty';
+          const p = document.createElement('p');
+          p.textContent = 'Belum ada catatan. Mulai dari satu kalimat kecil, atau pilih inspirasi di bawah:';
+          empty.appendChild(p);
+
+          const row = document.createElement('div');
+          row.className = 'suggestion-row';
+          SUGGESTIONS.forEach(s => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'suggestion-chip';
+            chip.textContent = `+ ${s.text}`;
+            chip.addEventListener('click', () => addNote(s.text, s.cat));
+            row.appendChild(chip);
+          });
+          empty.appendChild(row);
+          el.noteList.appendChild(empty);
+          return;
+        }
+
+        state.notes.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'note-item' + (item.done ? ' is-done' : '');
+
+          const check = document.createElement('button');
+          check.type = 'button';
+          check.className = 'note-check';
+          check.setAttribute('aria-label', item.done ? 'Tandai belum selesai' : 'Tandai selesai');
+          check.innerHTML = item.done
+            ? '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>'
+            : '';
+          check.addEventListener('click', () => {
+            item.done = !item.done;
+            saveNotes();
+            renderNotes();
+          });
+
+          const body = document.createElement('div');
+          body.className = 'note-body';
+          const txt = document.createElement('span');
+          txt.className = 'note-text';
+          txt.textContent = item.text;
+          const tag = document.createElement('span');
+          tag.className = 'note-tag';
+          tag.textContent = item.cat;
+          body.appendChild(txt);
+          body.appendChild(tag);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'note-del';
+          del.setAttribute('aria-label', 'Hapus catatan');
+          del.textContent = '×';
+          del.addEventListener('click', () => {
+            state.notes = state.notes.filter(n => n.id !== item.id);
+            saveNotes();
+            renderNotes();
+          });
+
+          li.appendChild(check);
+          li.appendChild(body);
+          li.appendChild(del);
+          el.noteList.appendChild(li);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         9. RENDER KARTU POSTER PNG 2027 (1080×1350)
+         ---------------------------------------------------------------------- */
+      function drawShareCard() {
+        const canvas = el.shareCanvas;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const isDark = state.cardTheme === 'obsidian';
+        const zone = ZONES.find(z => z.id === state.zoneId) || ZONES[0];
+        const nowReal = Date.now();
+        const target = getNewYearEpoch(2027, state.zoneId);
+        const remaining = Math.max(0, target - nowReal);
+        const daysLeft = Math.floor(remaining / 86400000);
+        const hrsLeft = Math.floor((remaining % 86400000) / 3600000);
+
+        const bg = isDark ? '#11100E' : '#F3EFE6';
+        const elev = isDark ? '#1B1916' : '#E8E1D3';
+        const ink = isDark ? '#EFEBE1' : '#171614';
+        const muted = isDark ? '#938C7F' : '#6C665B';
+        const rule = isDark ? 'rgba(239,235,225,0.18)' : 'rgba(23,22,20,0.18)';
+        const accent = isDark ? '#E85535' : '#CC4122';
+
+        // Latar
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Bingkai editorial halus
+        ctx.strokeStyle = rule;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(56, 56, W - 112, H - 112);
+
+        // Header
+        ctx.fillStyle = muted;
+        ctx.font = '500 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('EDISI WAKTU  ·  2026 → 2027', 96, 128);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${zone.label.toUpperCase()} (${zone.code})`, W - 96, 128);
+
+        ctx.strokeStyle = rule;
+        ctx.beginPath();
+        ctx.moveTo(96, 158);
+        ctx.lineTo(W - 96, 158);
+        ctx.stroke();
+
+        // Judul besar
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ink;
+        ctx.font = '400 180px "Iowan Old Style", Georgia, serif';
+        ctx.fillText('2027', 92, 370);
+
+        ctx.fillStyle = accent;
+        ctx.font = 'italic 400 44px "Iowan Old Style", Georgia, serif';
+        if (remaining <= 0 || state.celebrating) {
+          ctx.fillText('Selamat Tahun Baru.', 96, 440);
+        } else {
+          ctx.fillText(`${daysLeft} hari, ${hrsLeft} jam lagi menuju babak baru.`, 96, 440);
+        }
+
+        // Penggaris tipis
+        ctx.fillStyle = elev;
+        ctx.fillRect(96, 495, W - 192, 10);
+        const start2026 = getNewYearEpoch(2026, state.zoneId);
+        const pct = Math.max(0, Math.min(1, (nowReal - start2026) / (target - start2026)));
+        ctx.fillStyle = ink;
+        ctx.fillRect(96, 495, (W - 192) * pct, 10);
+        ctx.fillStyle = accent;
+        ctx.fillRect(96 + (W - 192) * pct - 3, 487, 6, 26);
+
+        ctx.fillStyle = muted;
+        ctx.font = '500 21px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(`PROGRES 2026: ${(pct * 100).toFixed(2)}%`, 96, 548);
+
+        // Niat / Resolusi
+        ctx.strokeStyle = rule;
+        ctx.beginPath();
+        ctx.moveTo(96, 598);
+        ctx.lineTo(W - 96, 598);
+        ctx.stroke();
+
+        ctx.fillStyle = muted;
+        ctx.font = '500 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(state.notes.length ? 'NIAT & CATATAN UNTUK 2027' : 'PESAN WAKTU', 96, 654);
+
+        const wrapText = (text, x, y, maxW, lineH) => {
+          const words = text.split(' ');
+          let line = '';
+          let curY = y;
+          for (let n = 0; n < words.length; n++) {
+            const test = line + words[n] + ' ';
+            if (ctx.measureText(test).width > maxW && n > 0) {
+              ctx.fillText(line.trim(), x, curY);
+              line = words[n] + ' ';
+              curY += lineH;
+            } else {
+              line = test;
+            }
+          }
+          if (line.trim()) {
+            ctx.fillText(line.trim(), x, curY);
+            curY += lineH;
+          }
+          return curY;
+        };
+
+        let yCursor = 720;
+        if (state.notes.length > 0) {
+          state.notes.slice(0, 5).forEach((note, idx) => {
+            ctx.fillStyle = accent;
+            ctx.font = '500 24px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.fillText(`0${idx + 1}`, 96, yCursor);
+
+            ctx.fillStyle = ink;
+            ctx.font = '400 34px "Iowan Old Style", Georgia, serif';
+            yCursor = wrapText(note.text, 162, yCursor, W - 260, 44);
+            yCursor += 22;
+          });
+        } else {
+          ctx.fillStyle = ink;
+          ctx.font = 'italic 400 42px "Iowan Old Style", Georgia, serif';
+          wrapText('“Waktu tidak pernah tergesa; ia hanya terus melangkah. Semoga langkah kita di 2027 lebih tenang dan bermakna.”', 96, yCursor + 20, W - 192, 62);
+        }
+
+        // Footer kartu
+        ctx.strokeStyle = rule;
+        ctx.beginPath();
+        ctx.moveTo(96, H - 148);
+        ctx.lineTo(W - 96, H - 148);
+        ctx.stroke();
+
+        ctx.fillStyle = muted;
+        ctx.font = '500 21px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'left';
+        const dStr = new Intl.DateTimeFormat('id-ID', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date(nowReal));
+        ctx.fillText(`DICATAT ${dStr.toUpperCase()}`, 96, H - 100);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = accent;
+        ctx.fillText('1 JANUARI 2027', W - 96, H - 100);
+      }
+
+      function openCardModal() {
+        drawShareCard();
+        el.cardModal.classList.add('is-open');
+      }
+
+      function closeCardModal() {
+        el.cardModal.classList.remove('is-open');
+      }
+
+      /* ----------------------------------------------------------------------
+         10. LOOP ANIMASI UTAMA (60FPS REL DETIK + AKURASI MILIDETIK)
+         ---------------------------------------------------------------------- */
+      let lastMetaSecond = -1;
+      let lastMonthHighlighted = -1;
+
+      function updateConvertReadout(remMs) {
+        const clamped = Math.max(0, remMs);
+        let val = '';
+        let suffix = '';
+        if (state.convertUnit === 'hours') {
+          val = formatNumberID(Math.floor(clamped / 3600000));
+          suffix = 'jam tersisa';
+        } else if (state.convertUnit === 'minutes') {
+          val = formatNumberID(Math.floor(clamped / 60000));
+          suffix = 'menit tersisa';
+        } else if (state.convertUnit === 'seconds') {
+          val = formatNumberID(Math.floor(clamped / 1000));
+          suffix = 'detik tersisa';
+        } else {
+          val = (clamped / 604800000).toFixed(2).replace('.', ',');
+          suffix = 'minggu tersisa';
+        }
+        el.convertReadout.innerHTML = `${val}<span>${suffix}</span>`;
+      }
+
+      function tickFrame() {
+        const nowReal = Date.now();
+        const realTarget = getNewYearEpoch(2027, state.zoneId);
+        const start2026 = getNewYearEpoch(2026, state.zoneId);
+
+        let remMs;
+        let displayNowMs = nowReal;
+
+        if (state.simMode) {
+          const elapsed = nowReal - state.simStartReal;
+          remMs = state.simDurationMs - elapsed;
+          displayNowMs = realTarget - remMs;
+        } else {
+          remMs = realTarget - nowReal;
+        }
+
+        const clampedRem = Math.max(0, remMs);
+
+        // Deteksi perayaan 00:00:00
+        if (remMs <= 0) {
+          if (!state.celebrating) triggerCelebration(state.simMode);
+        } else if (remMs <= 10000) {
+          document.body.classList.add('is-final-ten');
+        } else {
+          document.body.classList.remove('is-final-ten');
+        }
+
+        // Pecah ke hari, jam, menit, detik, ms
+        const totalSec = Math.floor(clampedRem / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+        const ms = Math.floor(clampedRem % 1000);
+
+        const daysStr = days >= 100 ? String(days) : String(days).padStart(2, '0');
+        updateDigitGroup(el.digitsDays, 'days', daysStr);
+        updateDigitGroup(el.digitsHours, 'hours', String(hours).padStart(2, '0'));
+        updateDigitGroup(el.digitsMinutes, 'minutes', String(minutes).padStart(2, '0'));
+        updateDigitGroup(el.digitsSeconds, 'seconds', String(seconds).padStart(2, '0'));
+
+        el.footSeconds.textContent = `${String(ms).padStart(3, '0')} ms`;
+        el.footDays.textContent = days === 0
+          ? (remMs <= 0 ? 'Sudah tiba' : 'Hari terakhir!')
+          : `${days} malam lagi`;
+
+        // Rel detik bergaya jam stasiun Swiss (maju dari 0 -> 60 sesuai detik jam berjalan)
+        const secFloat = (new Date(displayNowMs).getSeconds() + (new Date(displayNowMs).getMilliseconds() / 1000));
+        const pctSweep = (secFloat / 60) * 100;
+        el.sweepProgress.style.width = `${pctSweep}%`;
+        el.secondNeedle.style.left = `${pctSweep}%`;
+        el.sweepReadout.textContent = `${secFloat.toFixed(1).padStart(4, '0')} / 60.0 dtk`;
+
+        // Jarum mini di logo header
+        el.dialHand.style.transform = `rotate(${secFloat * 6}deg)`;
+
+        // Audio tick & pembaruan teks sekali per detik
+        const secBucket = Math.floor(displayNowMs / 1000);
+        if (secBucket !== state.lastSecondKey) {
+          state.lastSecondKey = secBucket;
+          if (remMs > 0) {
+            playTick(remMs <= 10500);
+          }
+        }
+
+        // Progres Tahun 2026 (selalu berdasarkan waktu asli zona terpilih)
+        const realProgress = Math.max(0, Math.min(1, (nowReal - start2026) / (realTarget - start2026)));
+        const pctStr = (realProgress * 100).toFixed(4);
+        const [intPart, decPart] = pctStr.split('.');
+        el.progInt.textContent = intPart;
+        el.progDec.textContent = `.${decPart}`;
+        el.rulerFill.style.width = `${realProgress * 100}%`;
+        el.rulerMarker.style.left = `${realProgress * 100}%`;
+
+        updateConvertReadout(state.simMode ? Math.max(0, realTarget - nowReal) : clampedRem);
+
+        const realSecBucket = Math.floor(nowReal / 1000);
+        if (realSecBucket !== lastMetaSecond) {
+          lastMetaSecond = realSecBucket;
+          updateMetadataLabels(nowReal);
+          renderCityList(nowReal);
+
+          const totalYearDays = Math.round((realTarget - start2026) / 86400000);
+          const dayOfYear = Math.min(totalYearDays, Math.max(1, Math.floor((nowReal - start2026) / 86400000) + 1));
+          const realRemDays = Math.max(0, Math.ceil((realTarget - nowReal) / 86400000));
+          el.yearDayCount.textContent = `Hari ke-${dayOfYear} / ${totalYearDays}`;
+          el.progressCaption.textContent = (realTarget - nowReal) <= 0
+            ? 'Tahun 2026 telah resmi selesai di zona waktu ini.'
+            : `Tersisa ${realRemDays} hari lagi sebelum kalender berganti ke 2027.`;
+
+          // Highlight bulan berjalan di penggaris
+          try {
+            const mStr = new Intl.DateTimeFormat('en-US', {
+              timeZone: state.zoneId, month: 'numeric'
+            }).format(new Date(nowReal));
+            const mIdx = Number(mStr) - 1;
+            if (mIdx !== lastMonthHighlighted) {
+              lastMonthHighlighted = mIdx;
+              el.rulerMonths.querySelectorAll('span').forEach(s => {
+                s.classList.toggle('is-current', Number(s.dataset.month) === mIdx);
+              });
+            }
+          } catch (_) {}
+        }
+
+        requestAnimationFrame(tickFrame);
+      }
+
+      /* ----------------------------------------------------------------------
+         11. PENGIKATAN EVENT & PINTASAN KEYBOARD
+         ---------------------------------------------------------------------- */
+      el.btnTheme.addEventListener('click', toggleTheme);
+      el.btnSound.addEventListener('click', toggleSound);
+      el.btnFocus.addEventListener('click', toggleFocus);
+      el.btnSimulate.addEventListener('click', () => {
+        if (state.simMode) stopSimulation();
+        else startSimulation();
+      });
+      el.btnExitSim.addEventListener('click', stopSimulation);
+      el.btnBurst.addEventListener('click', () => launchRandomBursts(2));
+      el.btnOpenCard.addEventListener('click', openCardModal);
+      el.btnOpenCardCeleb.addEventListener('click', openCardModal);
+      el.btnCloseModal.addEventListener('click', closeCardModal);
+      el.cardModal.addEventListener('click', (e) => {
+        if (e.target === el.cardModal) closeCardModal();
+      });
+      el.btnCardSwapTheme.addEventListener('click', () => {
+        state.cardTheme = state.cardTheme === 'kertas' ? 'obsidian' : 'kertas';
+        drawShareCard();
+      });
+      el.btnDownloadCard.addEventListener('click', () => {
+        try {
+          const link = document.createElement('a');
+          link.download = 'kartu-tahun-baru-2027.png';
+          link.href = el.shareCanvas.toDataURL('image/png');
+          link.click();
+          showToast('Kartu 2027 berhasil diunduh');
+        } catch (_) {
+          showToast('Gagal mengekspor gambar di peramban ini');
+        }
+      });
+
+      document.querySelectorAll('.convert-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.convertUnit = btn.dataset.convert;
+          document.querySelectorAll('.convert-tab').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCat = btn.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+
+      el.noteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        addNote(el.noteInput.value, state.selectedCat);
+        el.noteInput.value = '';
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') {
+          if (e.key === 'Escape') e.target.blur();
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (el.cardModal.classList.contains('is-open')) closeCardModal();
+          else if (state.focusMode) toggleFocus();
+          else if (state.simMode) stopSimulation();
+          return;
+        }
+        const k = e.key.toLowerCase();
+        if (k === 't') toggleTheme();
+        else if (k === 'm') toggleSound();
+        else if (k === 'f') toggleFocus();
+        else if (k === 'p') {
+          if (state.simMode) stopSimulation();
+          else startSimulation();
+        }
+      });
+
+      // Sinkronisasi tema host (jika tersedia) selama pengguna belum memilih manual
+      window.addEventListener('themechange', () => {
+        if (userPinnedTheme) return;
+        const isLight = document.documentElement.classList.contains('light');
+        applyTheme(isLight ? 'kertas' : 'obsidian');
+        state.cardTheme = state.theme;
+      });
+
+      /* ----------------------------------------------------------------------
+         12. INISIALISASI
+         ---------------------------------------------------------------------- */
+      applyTheme(state.theme);
+      buildSweepTicks();
+      buildMonthRuler();
+      renderZoneStrip();
+      buildCityList();
+      renderCityList(Date.now());
+      updateMetadataLabels(Date.now());
+      renderNotes();
+      requestAnimationFrame(tickFrame);
+    })();
+  </script>
+</body>
+</html>
